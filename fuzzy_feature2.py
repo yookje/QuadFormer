@@ -3,10 +3,14 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 import time
 
-# ============ 원본 코드 (변경 없음) ============
-mid_points_matrix=[[[-1/2**(d+2),-1/2**(d+2)],[1/2**(d+2),-1/2**(d+2)],[-1/2**(d+2),1/2**(d+2)],[1/2**(d+2),1/2**(d+2)]]for d in range(10)]
-band_debth_matrix=[1/30, 1/30, 1/30, 1/30, 1/30, 1/30, 1/30, 1/30, 1/30,1/30]
-grid_size_matrix = [1,1/2,1/4,1/8,1/16,1/32,1/64,1/128,1/256,1/512]
+MAX_DEPTH = 20
+mid_points_matrix = [ ... for d in range(MAX_DEPTH)]
+band_debth_matrix = [1/30] * MAX_DEPTH
+grid_size_matrix  = [1/2**d for d in range(MAX_DEPTH)]
+
+#mid_points_matrix=[[[-1/2**(d+2),-1/2**(d+2)],[1/2**(d+2),-1/2**(d+2)],[-1/2**(d+2),1/2**(d+2)],[1/2**(d+2),1/2**(d+2)]]for d in range(10)]
+#band_debth_matrix=[1/30, 1/30, 1/30, 1/30, 1/30, 1/30, 1/30, 1/30, 1/30,1/30]
+#grid_size_matrix = [1,1/2,1/4,1/8,1/16,1/32,1/64,1/128,1/256,1/512]
 box_to_binary = {
     2: [0, 0, 0, 1],
     3: [0, 1, 0, 0],
