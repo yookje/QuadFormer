@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import time
 
 MAX_DEPTH = 20
-mid_points_matrix = [ ... for d in range(MAX_DEPTH)]
+mid_points_matrix = [[[-1/2**(d+2),-1/2**(d+2)],[1/2**(d+2),-1/2**(d+2)],[-1/2**(d+2),1/2**(d+2)],[1/2**(d+2),1/2**(d+2)]] for d in range(MAX_DEPTH)]
 band_debth_matrix = [1/30] * MAX_DEPTH
 grid_size_matrix  = [1/2**d for d in range(MAX_DEPTH)]
 
